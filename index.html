@@ -13,10 +13,10 @@
       (() => {
         try {
           const saved = localStorage.getItem("web-portfolio-theme");
-          const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          document.documentElement.dataset.theme = saved || (systemPrefersDark ? "dark" : "light");
+          
+          document.documentElement.dataset.theme = saved || "dark";
         } catch {
-          document.documentElement.dataset.theme = "light";
+          document.documentElement.dataset.theme = "dark";
         }
       })();
     </script>
@@ -137,7 +137,7 @@
 
       function applyTheme(theme) {
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111722" : "#fbfcfe";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#070b10" : "#fbfcfe";
         try {
           localStorage.setItem("web-portfolio-theme", theme);
         } catch {
