@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f3eb">
+    <meta name="theme-color" content="#fbfcfe">
     <meta name="description" content="Портфолио Web: Android-приложение для CMF Buds, сервис обмена кодом и интерфейс VPN-клиента.">
     <meta property="og:title" content="Web — разработчик">
     <meta property="og:description" content="Проекты Web для Android и браузера.">
@@ -136,7 +136,7 @@
 
       function applyTheme(theme) {
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#20231f" : "#f6f3eb";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111722" : "#fbfcfe";
         try {
           localStorage.setItem("web-portfolio-theme", theme);
         } catch {
@@ -154,7 +154,7 @@
           const rain = document.createElement("div");
           rain.className = "theme-rain";
           rain.setAttribute("aria-hidden", "true");
-          rain.style.setProperty("--rain-color", theme === "dark" ? "#b8c99c" : "#52703d");
+          rain.style.setProperty("--rain-color", theme === "dark" ? "#8bbcff" : "#145ab6");
           document.body.append(rain);
           const timeline = window.gsap.timeline({
             onComplete: () => {
