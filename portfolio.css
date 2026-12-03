@@ -121,6 +121,52 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 }
 
 .theme-rain { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+main { display: block; padding-block: 24px 36px; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 58px);
+  background: linear-gradient(110deg, #112033, #153d56 70%, #145855);
+  color: #f2f7ff;
+  border: 1px solid #315066;
+  border-radius: 16px;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 54%;
+  pointer-events: none;
+  background: radial-gradient(circle, #87d6c9 1.5px, transparent 2px) 0 0 / 15px 15px;
+  mask-image: linear-gradient(105deg, transparent 10%, #0009);
+}
+.hero > div { position: relative; z-index: 1; }
+.hero h1 { display: inline; font-size: clamp(40px, 6vw, 74px); }
+.hero h1 span { color: #82ddcb; }
+.handle { display: inline-block; margin-left: 12px; color: #b7d6e9; font: 14px Consolas, monospace; }
+.hero-copy { max-width: 53ch; margin-block: 10px 16px; }
+.hero-links .button { padding-inline: 14px; border-radius: 7px; color: #edf6ff; text-decoration: none; border: 1px solid #819cac; }
+.hero-links .primary { background: #c2f5df; color: #122e28; border-color: transparent; }
+.section { margin-top: 38px; }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border: 0; }
+.projects .project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.projects .project:first-child { grid-column: 1 / -1; border-inline-start: 4px solid var(--language); }
+.project:first-child h3 { font-size: clamp(23px, 3vw, 34px); }
+.projects .project p { align-self: stretch; max-width: 68ch; }
+.project .tags { margin-top: auto; }
+.project-type { font-family: Consolas, monospace; }
+.project-link { min-height: 32px; }
+@media (max-width: 640px) {
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .hero::after { inset-inline-start: 68%; }
+}
 .theme-rain i {
   position: absolute;
   top: -48px;
