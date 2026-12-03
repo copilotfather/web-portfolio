@@ -349,20 +349,32 @@
         .project, .project:first-child {
           border-radius: 22px;
           background:
-            linear-gradient(20deg, transparent 58%, rgb(255 255 255 / 10%) 58.5%, rgb(255 255 255 / 23%)),
+            radial-gradient(ellipse at var(--reflection-x, 85%) -30%, rgb(255 255 255 / 42%), transparent 68%),
             color-mix(in srgb, var(--card) 42%, transparent);
           backdrop-filter: blur(7px) saturate(150%);
           border-color: color-mix(in srgb, var(--ink) 26%, transparent);
-          box-shadow: inset 0 0 0 2px rgb(255 255 255 / 24%),
-            inset 2px 2px 6px rgb(255 255 255 / 40%), 0 12px 28px rgb(0 0 0 / 10%);
+          box-shadow: 0 12px 28px rgb(0 0 0 / 10%);
         }
         :root[data-theme="dark"] .project {
           background:
-            linear-gradient(20deg, transparent 58%, rgb(255 255 255 / 6%) 58.5%, rgb(255 255 255 / 16%)),
+            radial-gradient(ellipse at var(--reflection-x, 85%) -30%, rgb(255 255 255 / 14%), transparent 68%),
             color-mix(in srgb, var(--background) 56%, transparent);
-          border-color: rgb(255 255 255 / 48%);
-          box-shadow: inset 0 0 0 2px rgb(255 255 255 / 15%),
-            inset -3px 2px 7px rgb(255 255 255 / 38%), 0 14px 32px rgb(0 0 0 / 35%);
+          border-color: rgb(255 255 255 / 19%);
+          box-shadow: 0 14px 32px rgb(0 0 0 / 25%);
+        }
+        .project:nth-child(2) { --reflection-x: 30%; }
+        .project:nth-child(3) { --reflection-x: 65%; }
+        .project::after {
+          content: "";
+          position: absolute;
+          inset: -1px;
+          padding: 2px;
+          border-radius: inherit;
+          pointer-events: none;
+          background: radial-gradient(ellipse 60px 38px at top right, white, transparent),
+            radial-gradient(ellipse 50px 32px at bottom left, rgb(255 255 255 / 76%), transparent);
+          mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+          mask-composite: exclude;
         }
       }
       .project-link { padding-block: 5px; }
