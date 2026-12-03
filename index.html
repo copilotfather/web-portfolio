@@ -345,6 +345,16 @@
       }
       .project:first-child h3 { font-size: clamp(30px, 5vw, 47px); }
       .project:first-child p { max-width: 63ch; }
+      @supports (backdrop-filter: blur(1px)) {
+        .project, .project:first-child {
+          background: linear-gradient(145deg,
+            color-mix(in srgb, var(--card) 68%, transparent),
+            color-mix(in srgb, var(--surface) 38%, transparent));
+          backdrop-filter: blur(14px) saturate(145%);
+          border-color: color-mix(in srgb, var(--ink) 16%, transparent);
+          box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 10px 28px rgb(0 0 0 / 6%);
+        }
+      }
       .project-link { padding-block: 5px; }
       .contact {
         border: 1px solid var(--border);
