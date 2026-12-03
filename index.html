@@ -62,6 +62,25 @@
 
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
+      @keyframes jelly-arrive {
+        0% { opacity: 0; transform: translateY(18px) scale(.94, .9); }
+        48% { opacity: 1; transform: translateY(-4px) scale(1.035, .96); }
+        72% { transform: translateY(2px) scale(.985, 1.025); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes jelly-card {
+        0%, 100% { transform: translateY(-3px) scale(1); }
+        22% { transform: translateY(-5px) scale(1.025, .965) rotate(-.4deg); }
+        43% { transform: translateY(-4px) scale(.98, 1.035) rotate(.3deg); }
+        64% { transform: translateY(-3px) scale(1.012, .992); }
+        82% { transform: translateY(-3px) scale(.997, 1.008); }
+      }
+      @keyframes jelly-control {
+        0%, 100% { transform: scale(1); }
+        32% { transform: scale(1.08, .9) rotate(-1deg); }
+        62% { transform: scale(.96, 1.06) rotate(1deg); }
+        84% { transform: scale(1.02, .98); }
+      }
       body {
         margin: 0;
         background: var(--paper);
@@ -101,7 +120,7 @@
         cursor: pointer;
         font: 11px var(--sans);
       }
-      .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+      .theme-toggle:hover { border-color: var(--accent); color: var(--accent); animation: jelly-control .55s ease both; }
       .theme-icon { color: var(--accent); font-size: 15px; line-height: 1; }
 
       .hero {
@@ -127,6 +146,7 @@
         font-weight: 500;
         letter-spacing: -.065em;
         line-height: .98;
+        animation: jelly-arrive .9s cubic-bezier(.2, .8, .25, 1) both;
       }
       h1 em { color: var(--accent); font-weight: 400; }
       .hero-copy { max-width: 540px; margin-bottom: 28px; color: var(--muted); font-size: 17px; line-height: 1.75; }
@@ -143,7 +163,7 @@
         font-weight: 550;
         transition: background .18s ease, color .18s ease, border-color .18s ease;
       }
-      .button:hover { background: var(--ink); color: var(--paper); }
+      .button:hover { background: var(--ink); color: var(--paper); animation: jelly-control .55s ease both; }
       .button.primary { border-color: var(--accent); background: var(--accent); color: white; }
       .button.primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
       :root[data-theme="dark"] .button.primary:hover { color: #09090b; }
@@ -155,6 +175,7 @@
         border-radius: 8px;
         background: var(--card);
         box-shadow: 0 18px 50px rgb(54 43 31 / 5%);
+        animation: jelly-arrive .85s .14s cubic-bezier(.2, .8, .25, 1) both;
       }
       .hero-note::before {
         position: absolute;
@@ -188,7 +209,8 @@
         background: var(--card);
         transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
       }
-      .project:hover { transform: translateY(-3px); border-color: #c9c3b8; box-shadow: 0 12px 30px rgb(54 43 31 / 6%); }
+      .project:hover { transform: translateY(-3px); border-color: #c9c3b8; box-shadow: 0 12px 30px rgb(54 43 31 / 6%); animation: jelly-card .72s cubic-bezier(.2, .8, .25, 1) both; }
+      :root[data-theme="dark"] .project:hover { border-color: var(--accent); box-shadow: 0 12px 35px rgb(139 92 246 / 10%); }
       .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 25px; }
       .project-index { color: var(--text-muted); font: 11px var(--mono); }
       .project-type { padding: 5px 9px; border-radius: 4px; background: var(--accent-soft); color: #89503c; font: 10px var(--mono); }
@@ -254,7 +276,12 @@
         footer { flex-direction: column; }
       }
       @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
       }
     </style>
   </head>
