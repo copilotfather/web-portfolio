@@ -298,9 +298,23 @@
         box-shadow: 0 3px 8px var(--rain-color);
       }
       body {
+        isolation: isolate;
+        background: var(--paper);
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -35%;
+        z-index: -1;
+        pointer-events: none;
         background:
-          radial-gradient(ellipse at 83% 11rem, var(--accent-glow), transparent 31rem),
-          var(--paper);
+          radial-gradient(ellipse at 67% 35%, var(--accent-glow), transparent 43%),
+          radial-gradient(ellipse at 27% 68%, var(--accent-glow), transparent 48%);
+        animation: ambient-drift 19s ease-in-out infinite alternate;
+      }
+      @keyframes ambient-drift {
+        from { transform: translate3d(-9%, -5%, 0); }
+        to { transform: translate3d(10%, 8%, 0); }
       }
 
       .hero { isolation: isolate; }
@@ -338,8 +352,24 @@
         background: linear-gradient(120deg, var(--accent-glow), transparent 70%), var(--card);
       }
       @media (max-width: 720px) {
-        .projects { grid-template-columns: minmax(0, 1fr); }
-        .project { grid-column: auto; }
+        .topbar { height: auto; padding-top: 8px; }
+        .topbar, .header-actions { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+        .header-actions { display: contents; }
+        .theme-toggle { grid-column: 2; grid-row: 1; min-height: 44px; }
+        .nav { grid-column: 1 / -1; grid-row: 2; gap: 18px; flex-wrap: wrap; }
+        .nav a, .nav a:last-child { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+        .hero { gap: 24px; padding-block: 42px; }
+        .hero h1 { font-size: clamp(36px, 8.1vw, 57px); overflow-wrap: anywhere; }
+        .hero-note { max-width: none; padding: 20px; }
+        .projects { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        .project, .project:first-child { grid-column: auto; min-height: auto; }
+        .button, .project-link { min-height: 44px; }
+        .contact { align-items: stretch; gap: 18px; }
+        .contact-links { display: grid; grid-template-columns: minmax(0, 1fr); }
+        .contact-links .button { overflow-wrap: anywhere; text-align: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before { animation: none; }
       }
     </style>
   </head>
