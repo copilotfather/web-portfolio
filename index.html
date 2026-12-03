@@ -28,8 +28,8 @@
         --card: #fbfaf7;
         --border: #dedbd3;
         --text-primary: #292823;
-        --text-secondary: #77746c;
-        --text-muted: #77746c;
+        --text-secondary: #5e5a53;
+        --text-muted: #6c655e;
         --accent: #c65d3b;
         --accent-glow: #f0e2d8;
         --accent-hover: #a8492c;
@@ -53,7 +53,7 @@
         --border: #27272a;
         --text-primary: #fafafa;
         --text-secondary: #a1a1aa;
-        --text-muted: #71717a;
+        --text-muted: #92929e;
         --accent: #8b5cf6;
         --accent-glow: rgb(139 92 246 / 12%);
         --accent-hover: #a78bfa;
@@ -309,15 +309,14 @@
         pointer-events: none;
         background:
           radial-gradient(ellipse at 67% 35%, var(--accent-glow), transparent 43%),
-          radial-gradient(ellipse at 27% 68%, var(--accent-glow), transparent 48%);
-        animation: ambient-drift 19s ease-in-out infinite alternate;
+          radial-gradient(ellipse at 26% 64%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 40%);
+        animation: ambient-drift 28s ease-in-out infinite alternate;
       }
       @keyframes ambient-drift {
         from { transform: translate3d(-9%, -5%, 0); }
         to { transform: translate3d(10%, 8%, 0); }
       }
 
-      .hero { isolation: isolate; }
       .eyebrow { margin-bottom: 16px; }
       .hero-note {
         background: linear-gradient(145deg, var(--card), var(--surface));
@@ -345,44 +344,45 @@
       }
       .project:first-child h3 { font-size: clamp(30px, 5vw, 47px); }
       .project:first-child p { max-width: 63ch; }
+      .contact {
+        position: relative;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: linear-gradient(120deg, var(--accent-glow), transparent 70%), var(--card);
+      }
       @supports (backdrop-filter: blur(1px)) {
-        .project, .project:first-child {
+        :is(.project, .project:first-child, .hero-note, .contact) {
           border-radius: 22px;
           background:
-            radial-gradient(ellipse at var(--reflection-x, 85%) -30%, rgb(255 255 255 / 42%), transparent 68%),
-            color-mix(in srgb, var(--card) 42%, transparent);
-          backdrop-filter: blur(7px) saturate(150%);
-          border-color: color-mix(in srgb, var(--ink) 26%, transparent);
-          box-shadow: 0 12px 28px rgb(0 0 0 / 10%);
+            radial-gradient(ellipse at var(--reflection-x, 85%) -30%, rgb(255 255 255 / 55%), transparent 70%),
+            color-mix(in srgb, var(--card) 57%, transparent);
+          backdrop-filter: blur(13px) saturate(135%);
+          border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+          box-shadow: inset 0 1px rgb(255 255 255 / 55%), 0 12px 28px rgb(51 40 29 / 8%);
         }
-        :root[data-theme="dark"] .project {
+        :root[data-theme="dark"] :is(.project, .hero-note, .contact) {
           background:
-            radial-gradient(ellipse at var(--reflection-x, 85%) -30%, rgb(255 255 255 / 14%), transparent 68%),
-            color-mix(in srgb, var(--background) 56%, transparent);
-          border-color: rgb(255 255 255 / 19%);
-          box-shadow: 0 14px 32px rgb(0 0 0 / 25%);
+            radial-gradient(ellipse at var(--reflection-x, 85%) -30%, rgb(215 202 255 / 17%), transparent 70%),
+            color-mix(in srgb, var(--card) 52%, transparent);
+          border-color: rgb(222 211 255 / 18%);
+          box-shadow: inset 0 1px rgb(235 228 255 / 11%), 0 14px 32px rgb(0 0 0 / 22%);
         }
         .project:nth-child(2) { --reflection-x: 30%; }
         .project:nth-child(3) { --reflection-x: 65%; }
-        .project::after {
+        :is(.project, .hero-note, .contact)::after {
           content: "";
           position: absolute;
           inset: -1px;
-          padding: 2px;
+          padding: 1px;
           border-radius: inherit;
           pointer-events: none;
-          background: radial-gradient(ellipse 60px 38px at top right, white, transparent),
-            radial-gradient(ellipse 50px 32px at bottom left, rgb(255 255 255 / 76%), transparent);
+          background: radial-gradient(ellipse 90px 46px at top right, rgb(255 255 255 / 85%), transparent),
+            radial-gradient(ellipse 68px 40px at bottom left, rgb(255 255 255 / 52%), transparent);
           mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
           mask-composite: exclude;
         }
       }
       .project-link { padding-block: 5px; }
-      .contact {
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        background: linear-gradient(120deg, var(--accent-glow), transparent 70%), var(--card);
-      }
       @media (max-width: 720px) {
         .topbar { height: auto; padding-top: 8px; }
         .topbar, .header-actions { display: grid; grid-template-columns: 1fr auto; align-items: center; }
