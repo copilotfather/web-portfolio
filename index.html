@@ -297,6 +297,50 @@
         background: linear-gradient(transparent, var(--rain-color) 72%, white);
         box-shadow: 0 3px 8px var(--rain-color);
       }
+      body {
+        background:
+          radial-gradient(ellipse at 83% 11rem, var(--accent-glow), transparent 31rem),
+          var(--paper);
+      }
+
+      .hero { isolation: isolate; }
+      .eyebrow { margin-bottom: 16px; }
+      .hero-note {
+        background: linear-gradient(145deg, var(--card), var(--surface));
+        border-radius: 14px;
+      }
+      .hero-note::before { width: 32px; border-radius: 3px; }
+      .button { border-radius: 8px; }
+      .button.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+      .button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: white; }
+      :root[data-theme="dark"] .button.primary:hover { color: var(--background); }
+
+      .projects { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .project {
+        grid-column: span 3;
+        position: relative;
+        border-radius: 14px;
+        background: linear-gradient(150deg, var(--card) 42%, var(--surface));
+      }
+      .project:first-child {
+        grid-column: 1 / -1;
+        min-height: 260px;
+        background:
+          radial-gradient(ellipse at 95% 0%, var(--accent-glow), transparent 58%),
+          var(--card);
+      }
+      .project:first-child h3 { font-size: clamp(30px, 5vw, 47px); }
+      .project:first-child p { max-width: 63ch; }
+      .project-link { padding-block: 5px; }
+      .contact {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: linear-gradient(120deg, var(--accent-glow), transparent 70%), var(--card);
+      }
+      @media (max-width: 720px) {
+        .projects { grid-template-columns: minmax(0, 1fr); }
+        .project { grid-column: auto; }
+      }
     </style>
   </head>
   <body>
