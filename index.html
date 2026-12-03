@@ -289,6 +289,14 @@
         mix-blend-mode: normal;
       }
       ::view-transition-new(root) { clip-path: inset(0 0 100%); }
+      .theme-rain { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+      .theme-rain i {
+        position: absolute;
+        top: -48px;
+        border-radius: 65% 65% 45% 45%;
+        background: linear-gradient(transparent, var(--rain-color) 72%, white);
+        box-shadow: 0 3px 8px var(--rain-color);
+      }
     </style>
   </head>
   <body>
@@ -402,6 +410,7 @@
         <a href="https://github.com/copilotfather" target="_blank" rel="noreferrer">Открытый код на GitHub ↗</a>
       </footer>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script>
       const root = document.documentElement;
       const themeToggle = document.querySelector(".theme-toggle");
@@ -432,6 +441,36 @@
 
       async function transitionTheme(theme) {
         if (changingTheme) return;
+        if (!reducedMotion.matches && window.gsap) {
+          changingTheme = true;
+          const rain = document.createElement("div");
+          rain.className = "theme-rain";
+          rain.setAttribute("aria-hidden", "true");
+          rain.style.setProperty("--rain-color", theme === "dark" ? "#a78bfa" : "#c65d3b");
+          document.body.append(rain);
+          const timeline = window.gsap.timeline({
+            onComplete: () => {
+              rain.remove();
+              changingTheme = false;
+            }
+          });
+          for (let index = 0; index < 24; index += 1) {
+            const drop = document.createElement("i");
+            drop.style.left = ((index * 43 % 97) + 1) + "%";
+            drop.style.width = (3 + index % 5) + "px";
+            drop.style.height = (16 + index % 7 * 3) + "px";
+            rain.append(drop);
+            timeline.to(drop, {
+              y: window.innerHeight + 80,
+              scaleY: 1.55,
+              duration: .48 + index % 7 * .04,
+              ease: "power1.in"
+            }, index * 17 % 19 / 100);
+          }
+          timeline.call(() => applyTheme(theme), [], .38);
+          timeline.to(rain, { opacity: 0, duration: .22, ease: "sine.out" }, .68);
+          return;
+        }
         if (reducedMotion.matches || !document.startViewTransition) {
           applyTheme(theme);
           return;
