@@ -283,6 +283,12 @@
           transition-duration: .01ms !important;
         }
       }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      ::view-transition-new(root) { clip-path: inset(0 0 100%); }
     </style>
   </head>
   <body>
@@ -397,27 +403,71 @@
       </footer>
     </div>
     <script>
+      const root = document.documentElement;
       const themeToggle = document.querySelector(".theme-toggle");
       const themeIcon = document.querySelector(".theme-icon");
       const themeLabel = document.querySelector(".theme-label");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       function updateThemeToggle() {
-        const isDark = document.documentElement.dataset.theme === "dark";
+        const isDark = root.dataset.theme === "dark";
         themeToggle.setAttribute("aria-pressed", String(isDark));
         themeToggle.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
         themeIcon.textContent = isDark ? "☼" : "☾";
         themeLabel.textContent = isDark ? "Светлая" : "Тёмная";
       }
 
-      themeToggle.addEventListener("click", () => {
-        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        document.documentElement.dataset.theme = nextTheme;
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#09090b" : "#f5f3ee";
         try {
-          localStorage.setItem("web-portfolio-theme", nextTheme);
+          localStorage.setItem("web-portfolio-theme", theme);
         } catch {
           // Theme still works for this visit when storage is unavailable.
         }
         updateThemeToggle();
+      }
+
+      let changingTheme = false;
+
+      async function transitionTheme(theme) {
+        if (changingTheme) return;
+        if (reducedMotion.matches || !document.startViewTransition) {
+          applyTheme(theme);
+          return;
+        }
+
+        changingTheme = true;
+        const transition = document.startViewTransition(() => applyTheme(theme));
+        try {
+          await transition.ready;
+          const frames = Array.from({ length: 25 }, (_, frame) => {
+            const t = frame / 24;
+            const depth = -10 + 120 * t * (0.7 + 0.3 * t);
+            const amplitude = Math.sin(Math.PI * t) * Math.exp(-t) * 7;
+            const edge = Array.from({ length: 41 }, (_, point) => {
+              const x = point / 40;
+              const ripple = Math.sin(x * 9 - t * 6) + 0.23 * Math.sin(x * 23 - t * 12);
+              return `${x * 100}% ${depth + amplitude * ripple}%`;
+            });
+            return { clipPath: `polygon(0 -12%, 100% -12%, ${edge.reverse().join(", ")})` };
+          });
+          root.animate(frames, {
+            duration: 460,
+            fill: "both",
+            pseudoElement: "::view-transition-new(root)"
+          });
+          await transition.finished;
+        } catch {
+          transition.skipTransition();
+          applyTheme(theme);
+        } finally {
+          changingTheme = false;
+        }
+      }
+
+      themeToggle.addEventListener("click", () => {
+        transitionTheme(root.dataset.theme === "dark" ? "light" : "dark");
       });
 
       updateThemeToggle();
