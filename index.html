@@ -481,7 +481,7 @@
                 C ${cx + size} ${cy + stretch * 1.35} ${cx - size} ${cy + stretch * 1.35} ${cx - size} ${cy + stretch * .4}
                 C ${cx - size} ${cy} ${cx - size * .5} ${cy - stretch} ${cx} ${cy - stretch} Z`;
             });
-            return { clipPath: `path("M 0 -24 H ${width} ${edge.join(" ")} Z ${rain.join(" ")}")` };
+            return { clipPath: `path("M 0 -24 H ${width} ${edge.join(" ")} Z ${rain.join(" ").replace(/\s+/g, " ")}")` };
           });
           root.animate(frames, {
             duration: 820,
