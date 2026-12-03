@@ -441,19 +441,33 @@
         const transition = document.startViewTransition(() => applyTheme(theme));
         try {
           await transition.ready;
-          const frames = Array.from({ length: 25 }, (_, frame) => {
-            const t = frame / 24;
-            const depth = -10 + 120 * t * (0.7 + 0.3 * t);
-            const amplitude = Math.sin(Math.PI * t) * Math.exp(-t) * 7;
-            const edge = Array.from({ length: 41 }, (_, point) => {
-              const x = point / 40;
-              const ripple = Math.sin(x * 9 - t * 6) + 0.23 * Math.sin(x * 23 - t * 12);
-              return `${x * 100}% ${depth + amplitude * ripple}%`;
+          const streams = [0.09, 0.24, 0.43, 0.61, 0.78, 0.93].map((x, index) => ({
+            x,
+            delay: [0.06, 0.01, 0.13, 0, 0.09, 0.04][index],
+            width: [4, 6, 5, 7, 5, 4][index],
+            speed: [0.87, 1.03, 0.93, 1.1, 0.97, 0.91][index]
+          }));
+          const frames = Array.from({ length: 37 }, (_, frame) => {
+            const t = frame / 36;
+            const merge = Math.max(0, (t - 0.42) / 0.58) ** 1.7;
+            const edge = Array.from({ length: 181 }, (_, point) => {
+              const x = point * 100 / 180;
+              let depth = -2 + 108 * merge;
+              for (const stream of streams) {
+                const age = Math.max(0, t - stream.delay);
+                const fall = 155 * stream.speed * age ** 1.65;
+                const drift = 1.1 * Math.sin(age * 5 + stream.x * 9) * age;
+                const distance = Math.abs(x - stream.x * 100 - drift);
+                const radius = stream.width * (0.55 + age * 0.45) + 26 * merge;
+                const profile = Math.exp(-((distance / radius) ** 2) * 2.6);
+                depth = Math.max(depth, -2 + fall * profile);
+              }
+              return `${x}% ${depth}%`;
             });
             return { clipPath: `polygon(0 -12%, 100% -12%, ${edge.reverse().join(", ")})` };
           });
           root.animate(frames, {
-            duration: 460,
+            duration: 780,
             fill: "both",
             pseudoElement: "::view-transition-new(root)"
           });
