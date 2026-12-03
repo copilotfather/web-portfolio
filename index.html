@@ -447,11 +447,19 @@
             width: [4, 6, 5, 7, 5, 4][index],
             speed: [0.87, 1.03, 0.93, 1.1, 0.97, 0.91][index]
           }));
-          const frames = Array.from({ length: 37 }, (_, frame) => {
-            const t = frame / 36;
+          const drops = Array.from({ length: 18 }, (_, index) => ({
+            x: (index * 43 % 97 + 1) / 100,
+            delay: (index * 17 % 31) / 100,
+            speed: 0.85 + (index % 5) * 0.13,
+            size: 2.5 + (index % 4) * 0.9
+          }));
+          const width = root.clientWidth;
+          const height = root.clientHeight;
+          const frames = Array.from({ length: 49 }, (_, frame) => {
+            const t = frame / 48;
             const merge = Math.max(0, (t - 0.42) / 0.58) ** 1.7;
-            const edge = Array.from({ length: 181 }, (_, point) => {
-              const x = point * 100 / 180;
+            const edge = Array.from({ length: 81 }, (_, point) => {
+              const x = 100 - point * 100 / 80;
               let depth = -2 + 108 * merge;
               for (const stream of streams) {
                 const age = Math.max(0, t - stream.delay);
@@ -459,15 +467,24 @@
                 const drift = 1.1 * Math.sin(age * 5 + stream.x * 9) * age;
                 const distance = Math.abs(x - stream.x * 100 - drift);
                 const radius = stream.width * (0.55 + age * 0.45) + 26 * merge;
-                const profile = Math.exp(-((distance / radius) ** 2) * 2.6);
-                depth = Math.max(depth, -2 + fall * profile);
+                depth = Math.max(depth, -2 + fall * Math.exp(-((distance / radius) ** 2) * 2.6));
               }
-              return `${x}% ${depth}%`;
+              return `L ${width * x / 100} ${height * depth / 100}`;
             });
-            return { clipPath: `polygon(0 -12%, 100% -12%, ${edge.reverse().join(", ")})` };
+            const rain = drops.map(({ x, delay, speed, size }) => {
+              const age = Math.max(0, t - delay);
+              const cx = x * width;
+              const cy = -24 + height * speed * age ** 1.5 * 2;
+              const stretch = size * (1.6 + age * 3);
+              return `M ${cx} ${cy - stretch}
+                C ${cx + size * .5} ${cy - stretch} ${cx + size} ${cy} ${cx + size} ${cy + stretch * .4}
+                C ${cx + size} ${cy + stretch * 1.35} ${cx - size} ${cy + stretch * 1.35} ${cx - size} ${cy + stretch * .4}
+                C ${cx - size} ${cy} ${cx - size * .5} ${cy - stretch} ${cx} ${cy - stretch} Z`;
+            });
+            return { clipPath: `path("M 0 -24 H ${width} ${edge.join(" ")} Z ${rain.join(" ")}")` };
           });
           root.animate(frames, {
-            duration: 780,
+            duration: 820,
             fill: "both",
             pseudoElement: "::view-transition-new(root)"
           });
