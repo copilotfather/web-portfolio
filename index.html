@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#e9edf5">
+    <meta name="theme-color" content="#f6f3eb">
     <meta name="description" content="Портфолио Web: Android-приложение для CMF Buds, сервис обмена кодом и интерфейс VPN-клиента.">
     <meta property="og:title" content="Web — разработчик">
-    <meta property="og:description" content="Небольшие инструменты, понятные интерфейсы и эксперименты с технологиями.">
+    <meta property="og:description" content="Проекты Web для Android и браузера.">
     <meta property="og:type" content="website">
     <title>Web — разработчик</title>
     <script>
@@ -43,13 +43,12 @@
           <div>
             <div class="eyebrow">Независимый разработчик</div>
             <h1 id="hero-title">Web<span>.</span></h1>
-            <p class="hero-copy">Создаю программные продукты и продумываю интерфейсы: от Android-приложений и веб-сервисов до небольших экспериментов.</p>
+            <p class="hero-copy">Делаю приложения для Android и небольшие веб-инструменты. Сейчас работаю над управлением наушниками CMF и обменом кодом в локальной сети.</p>
             <div class="hero-links">
               <a class="button primary" href="#projects">Смотреть проекты</a>
               <a class="button" href="https://github.com/copilotfather" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </div>
-          <div class="glass-art" aria-hidden="true"><span></span><span></span><span></span></div>
         </section>
 
         <section class="section" id="projects" aria-labelledby="projects-title">
@@ -60,7 +59,8 @@
           </div>
           <div class="projects">
             <article class="project">
-              <span class="project-type">Приложение</span>
+              <figure class="project-preview"><img src="cmf-preview.png" alt="Превью интерфейса CMF Buds Pro 2 Manager"><figcaption>Интерфейс приложения</figcaption></figure>
+              <span class="project-type">Android</span>
               <h3>CMF Buds Pro 2 Manager</h3>
               <p>Независимое Android-приложение-компаньон: эквалайзер, профили прослушивания и виджеты. Интеграция с CMF Watch Pro 2 доступна в бета-режиме.</p>
               <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Android</span></div>
@@ -68,7 +68,7 @@
             </article>
 
             <article class="project">
-              <span class="project-type">Веб-сервис</span>
+              <span class="project-type">Сервис обмена кодом</span>
               <h3>Sniproom</h3>
               <p>Обмен кодом в локальной сети. Сниппеты можно скрыть по ссылке, подсветить, отформатировать и удалить по секретному токену.</p>
               <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Cloudflare D1</span></div>
@@ -76,7 +76,7 @@
             </article>
 
             <article class="project">
-              <span class="project-type">UI-прототип</span>
+              <span class="project-type">Прототип интерфейса</span>
               <h3>FrontVPN</h3>
               <p>Интерфейс VPN-клиента с каталогом серверов, статистикой трафика и настройками подключения. Лёгкий веб-прототип без сборщика и библиотек.</p>
               <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
@@ -93,8 +93,7 @@
           </div>
           <div class="about-grid">
             <div class="about-copy">
-              <p>Я Web. Мне интересно превращать конкретные задачи в аккуратные и полезные продукты — будь то мобильный компаньон для устройств или маленький сервис для повседневной работы.</p>
-              <p>В проектах ценю ясные интерфейсы, понятную структуру и честно обозначенные ограничения.</p>
+              <p>В Android-проектах пишу на Kotlin и Jetpack Compose. Для веба использую TypeScript или обычные HTML, CSS и JavaScript.</p>
             </div>
             <ul class="focus-list" aria-label="Основные направления">
               <li><span>Мобильные приложения</span><span>Android</span></li>
@@ -107,8 +106,7 @@
         <section class="section" id="contact" aria-labelledby="contact-title">
           <div class="contact">
             <div>
-              <h2 id="contact-title">Есть идея? Напиши.</h2>
-              <p>Удобнее всего связаться в Telegram или Discord.</p>
+              <h2 id="contact-title">Контакты</h2>
             </div>
             <div class="contact-links">
               <a class="button primary" href="https://t.me/weballum" target="_blank" rel="noreferrer">Telegram ↗</a>
@@ -141,7 +139,7 @@
 
       function applyTheme(theme) {
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#101426" : "#e9edf5";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#20231f" : "#f6f3eb";
         try {
           localStorage.setItem("web-portfolio-theme", theme);
         } catch {
@@ -159,7 +157,7 @@
           const rain = document.createElement("div");
           rain.className = "theme-rain";
           rain.setAttribute("aria-hidden", "true");
-          rain.style.setProperty("--rain-color", theme === "dark" ? "#a78bfa" : "#5864bd");
+          rain.style.setProperty("--rain-color", theme === "dark" ? "#b8c99c" : "#52703d");
           document.body.append(rain);
           const timeline = window.gsap.timeline({
             onComplete: () => {
