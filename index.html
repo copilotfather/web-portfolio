@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="portfolio.css">
   </head>
   <body>
+    <a class="skip-link" href="#top">Перейти к содержанию</a>
     <div class="wrap">
       <header class="topbar">
         <a class="brand" href="#top" aria-label="Web, на главную">web<span>.</span></a>
@@ -41,9 +42,8 @@
       <main id="top">
         <section class="hero" aria-labelledby="hero-title">
           <div>
-            <div class="eyebrow">Независимый разработчик</div>
             <h1 id="hero-title">Web<span>.</span></h1>
-            <p class="hero-copy">Делаю приложения для Android и небольшие веб-инструменты. Сейчас работаю над управлением наушниками CMF и обменом кодом в локальной сети.</p>
+            <p class="hero-copy">Пишу приложения для Android и небольшие инструменты для браузера. Здесь собраны мои открытые проекты.</p>
             <div class="hero-links">
               <a class="button primary" href="#projects">Смотреть проекты</a>
               <a class="button" href="https://github.com/copilotfather" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -60,26 +60,24 @@
           <div class="projects">
             <article class="project">
               <span class="project-type">Android</span>
-              <h3>CMF Buds Pro 2 Manager</h3>
-              <p>Независимое Android-приложение-компаньон: эквалайзер, профили прослушивания и виджеты. Интеграция с CMF Watch Pro 2 доступна в бета-режиме.</p>
-              <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Android</span></div>
-              <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager" target="_blank" rel="noreferrer">Репозиторий <span>↗</span></a>
+              <h3><a href="https://github.com/copilotfather/cmf-buds-pro-2-manager">CMF Buds Pro 2 Manager</a></h3>
+              <p>Приложение для настройки наушников CMF Buds Pro 2. Есть эквалайзер, профили прослушивания и виджеты. Поддержка часов CMF Watch Pro 2 пока в бете.</p>
+              <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span></div>
+              <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager/releases/latest">Релиз и APK <span aria-hidden="true">↗</span></a>
             </article>
 
             <article class="project">
               <span class="project-type">Сервис обмена кодом</span>
-              <h3>Sniproom</h3>
-              <p>Обмен кодом в локальной сети. Сниппеты можно скрыть по ссылке, подсветить, отформатировать и удалить по секретному токену.</p>
-              <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Cloudflare D1</span></div>
-              <a class="project-link" href="https://github.com/copilotfather/sniproom" target="_blank" rel="noreferrer">Репозиторий <span>↗</span></a>
+              <h3><a href="https://github.com/copilotfather/sniproom">Sniproom</a></h3>
+              <p>Обмен фрагментами кода в локальной сети. Можно отправить сниппет ссылкой, отформатировать код и задать срок хранения.</p>
+              <div class="tags"><span>React</span><span>TypeScript</span><span>Cloudflare D1</span></div>
             </article>
 
             <article class="project">
               <span class="project-type">Прототип интерфейса</span>
-              <h3>FrontVPN</h3>
-              <p>Интерфейс VPN-клиента с каталогом серверов, статистикой трафика и настройками подключения. Лёгкий веб-прототип без сборщика и библиотек.</p>
-              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-              <a class="project-link" href="https://github.com/copilotfather/FrontVPN" target="_blank" rel="noreferrer">Репозиторий <span>↗</span></a>
+              <h3><a href="https://github.com/copilotfather/FrontVPN">FrontVPN</a></h3>
+              <p>Прототип интерфейса VPN с выбором сервера, графиком трафика и настройками. Запускается из <code>index.html</code> без сборки.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
             </article>
           </div>
         </section>
