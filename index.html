@@ -20,7 +20,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="portfolio.css?v=minimal-site-2">
+    <link rel="stylesheet" href="portfolio.css?v=hacker-easter-egg">
   </head>
   <body>
     <a class="skip-link" href="#top">Перейти к содержанию</a>
@@ -270,6 +270,87 @@
 
       themeToggle.addEventListener("click", () => {
         transitionTheme(root.dataset.theme === "dark" ? "light" : "dark");
+      });
+
+      const brand = document.querySelector(".brand");
+      let brandClickCount = 0;
+      let brandClickTimer;
+
+      function showEasterEgg() {
+        if (document.querySelector(".hack-event")) return;
+
+        const previousFocus = document.activeElement;
+        const event = document.createElement("div");
+        event.className = "hack-event";
+        event.setAttribute("role", "dialog");
+        event.setAttribute("aria-modal", "true");
+        event.setAttribute("aria-labelledby", "hack-title");
+        event.innerHTML = `
+          <div class="hack-matrix" aria-hidden="true">
+            <span>01<br>10<br>11<br>00<br>10<br>01<br>11<br>00</span>
+            <span>10<br>01<br>00<br>11<br>01<br>10<br>00<br>11</span>
+            <span>11<br>00<br>10<br>01<br>11<br>00<br>01<br>10</span>
+            <span>00<br>11<br>01<br>10<br>00<br>11<br>10<br>01</span>
+            <span>01<br>11<br>00<br>10<br>01<br>00<br>11<br>10</span>
+          </div>
+          <section class="hack-panel">
+            <header class="hack-header">
+              <span class="hack-indicator" aria-hidden="true"></span>
+              <span>web@portfolio:~</span>
+              <button class="hack-close" type="button" aria-label="Закрыть пасхалку">ESC</button>
+            </header>
+            <div class="hack-console">
+              <p class="hack-command">$ ./portfolio --scan</p>
+              <p class="hack-line" style="--line-delay: .2s">Профиль найден: Web</p>
+              <p class="hack-line" style="--line-delay: .48s">Проекты проверены: OK</p>
+              <p class="hack-line" style="--line-delay: .76s">Уровень доступа: любопытный</p>
+              <div class="hack-progress" aria-hidden="true"><span></span></div>
+              <h2 id="hack-title">ДОСТУП ОТКРЫТ</h2>
+              <p class="hack-note">Никаких серверов не взломано. Просто пасхалка.</p>
+            </div>
+          </section>`;
+
+        document.body.append(event);
+        const closeButton = event.querySelector(".hack-close");
+        let closeTimer;
+
+        function closeEasterEgg() {
+          window.clearTimeout(closeTimer);
+          window.removeEventListener("keydown", onEscape);
+          event.classList.add("is-closing");
+          window.setTimeout(() => {
+            event.remove();
+            if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
+          }, reducedMotion.matches ? 0 : 220);
+        }
+
+        function onEscape(keyEvent) {
+          if (keyEvent.key === "Escape") closeEasterEgg();
+          if (keyEvent.key === "Tab") {
+            keyEvent.preventDefault();
+            closeButton.focus();
+          }
+        }
+
+        closeButton.addEventListener("click", closeEasterEgg);
+        event.addEventListener("click", clickEvent => {
+          if (clickEvent.target === event) closeEasterEgg();
+        });
+        window.addEventListener("keydown", onEscape);
+        closeButton.focus({ preventScroll: true });
+        closeTimer = window.setTimeout(closeEasterEgg, reducedMotion.matches ? 1800 : 5400);
+      }
+
+      brand.addEventListener("click", clickEvent => {
+        brandClickCount += 1;
+        window.clearTimeout(brandClickTimer);
+        if (brandClickCount === 3) {
+          clickEvent.preventDefault();
+          brandClickCount = 0;
+          showEasterEgg();
+          return;
+        }
+        brandClickTimer = window.setTimeout(() => { brandClickCount = 0; }, 1800);
       });
 
       updateThemeToggle();
