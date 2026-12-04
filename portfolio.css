@@ -177,4 +177,21 @@ main {
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { clip-path: inset(0 0 100%); }
+.contact-links { gap: 8px; }
+.contact-links a {
+  min-height: 38px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--rail);
+  text-decoration: none;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+}
+.contact-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--rail) 88%, var(--accent));
+}
+.contact-links a:focus-visible { outline-offset: 3px; }
 
