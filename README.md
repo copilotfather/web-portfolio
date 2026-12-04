@@ -1,13 +1,35 @@
 # Web — портфолио
 
-Сайт опубликован на [GitHub Pages](https://copilotfather.github.io/web-portfolio/). Это статическая страница без зависимостей. Проекты и ссылки взяты из публичных репозиториев GitHub:
+Личный сайт Web с проектами для Android и веба.
 
-- [CMF Buds Pro 2 Manager](https://github.com/copilotfather/cmf-buds-pro-2-manager)
-- [Sniproom](https://github.com/copilotfather/sniproom)
-- [FrontVPN](https://github.com/copilotfather/FrontVPN)
+[Открыть сайт](https://copilotfather.github.io/web-portfolio/) · [Профиль GitHub](https://github.com/copilotfather)
 
-## Обновление сайта
+## Проекты
 
-Измени `index.html` и отправь коммит в `main`. GitHub Actions опубликует изменения автоматически.
+- [CMF Buds Pro 2 Manager](https://github.com/copilotfather/cmf-buds-pro-2-manager) — Android-приложение для настройки наушников CMF Buds Pro 2. **Kotlin, Jetpack Compose.** [Релизы](https://github.com/copilotfather/cmf-buds-pro-2-manager/releases/latest)
+- [Sniproom](https://github.com/copilotfather/sniproom) — обмен фрагментами кода в локальной сети. **React, TypeScript, Cloudflare D1.**
+- [FrontVPN](https://github.com/copilotfather/FrontVPN) — веб-прототип интерфейса VPN-клиента. **HTML, CSS, JavaScript.**
 
-Деплой настроен через `.github/workflows/deploy.yml`. Сайт использует только HTML и CSS; сборка не нужна.
+## О сайте
+
+- Адаптивная вёрстка для мобильных устройств и больших экранов.
+- Светлая и тёмная темы с сохранением выбора.
+- SVG-логотипы технологий в карточках проектов.
+- Статический сайт без шага сборки и установки пакетов.
+- Анимация переключения темы использует GSAP 3.13 с jsDelivr CDN; без библиотеки остаётся базовое переключение темы.
+
+## Локальный запуск
+
+Требуется Python 3. В корне репозитория выполни:
+
+```sh
+python -m http.server 8000
+```
+
+Открой <http://localhost:8000>.
+
+## Публикация
+
+GitHub Actions публикует содержимое репозитория на GitHub Pages после каждого push в `main`. Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Его также можно запустить вручную через `workflow_dispatch`.
+
+Чтобы обновить сайт, измени `index.html` или `portfolio.css` и отправь коммит в `main`. Тексты, ссылки и inline-скрипты находятся в `index.html`; оформление — в `portfolio.css`.
