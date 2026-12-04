@@ -20,7 +20,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="portfolio.css?v=hacker-easter-egg">
+    <link rel="stylesheet" href="portfolio.css?v=fastfetch">
   </head>
   <body>
     <a class="skip-link" href="#top">Перейти к содержанию</a>
@@ -286,26 +286,27 @@
         event.setAttribute("aria-modal", "true");
         event.setAttribute("aria-labelledby", "hack-title");
         event.innerHTML = `
-          <div class="hack-matrix" aria-hidden="true">
-            <span>01<br>10<br>11<br>00<br>10<br>01<br>11<br>00</span>
-            <span>10<br>01<br>00<br>11<br>01<br>10<br>00<br>11</span>
-            <span>11<br>00<br>10<br>01<br>11<br>00<br>01<br>10</span>
-            <span>00<br>11<br>01<br>10<br>00<br>11<br>10<br>01</span>
-            <span>01<br>11<br>00<br>10<br>01<br>00<br>11<br>10</span>
-          </div>
           <section class="hack-panel">
             <header class="hack-header">
               <span class="hack-indicator" aria-hidden="true"></span>
-              <span>web@portfolio:~</span>
+              <span>web@portfolio</span>
               <button class="hack-close" type="button" aria-label="Закрыть пасхалку">ESC</button>
             </header>
             <div class="hack-console">
-              <p class="hack-command">$ ./portfolio --scan</p>
-              <p class="hack-line" style="--line-delay: .2s">Профиль найден: Web</p>
-              <p class="hack-line" style="--line-delay: .48s">Проекты проверены: OK</p>
-              <p class="hack-line" style="--line-delay: .76s">Уровень доступа: любопытный</p>
-              <div class="hack-progress" aria-hidden="true"><span></span></div>
-              <h2 id="hack-title">ДОСТУП ОТКРЫТ</h2>
+              <p class="hack-command">$ fastfetch</p>
+              <div class="fastfetch">
+                <pre class="fastfetch-logo" aria-hidden="true">┌──────┐
+│ <b>web.</b> │
+└──────┘</pre>
+                <div class="fastfetch-info" id="hack-title">
+                  <p><span>user</span><b>Web</b></p>
+                  <p><span>host</span><b>GitHub Pages</b></p>
+                  <p><span>stack</span><b>HTML · CSS · JavaScript</b></p>
+                  <p><span>projects</span><b>4 public repos</b></p>
+                  <p><span>status</span><b class="fastfetch-status">building things ✳</b></p>
+                  <div class="fastfetch-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
               <p class="hack-note">Никаких серверов не взломано. Просто пасхалка.</p>
             </div>
           </section>`;
