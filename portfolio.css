@@ -16,6 +16,15 @@
   --line: #272f39;
   --accent: #b0bdcb;
 }
+:root[data-theme="secret"] {
+  color-scheme: dark;
+  --paper: #07120f;
+  --surface: #0b1b16;
+  --ink: #e0f1e8;
+  --muted: #91afa0;
+  --line: #203c30;
+  --accent: #91d5ad;
+}
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 "Segoe UI", sans-serif; }
@@ -167,7 +176,9 @@ footer a:hover { color: var(--accent); }
 .fastfetch-colors i:nth-child(6) { background: #9caaa0; }
 .fastfetch-colors i:nth-child(7) { background: #b1a98e; }
 .fastfetch-colors i:nth-child(8) { background: #d0d4cb; }
-.hack-note { margin: 26px 0 0; color: #818a83; font-size: .72rem; }
+.fastfetch-theme { margin-top: 25px; padding: 0; border: 0; color: #a7c8b0; background: transparent; cursor: pointer; font: inherit; font-size: .74rem; transition: color .18s ease, transform .18s ease; }
+.fastfetch-theme:hover { color: #dcf6e3; transform: translateX(3px); }
+.fastfetch-theme:disabled { cursor: wait; opacity: .65; }
 .hack-event.is-closing { animation: hack-exit .22s ease-in forwards; }
 @keyframes hack-enter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hack-exit { to { opacity: 0; } }

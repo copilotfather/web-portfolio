@@ -20,7 +20,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="portfolio.css?v=fastfetch">
+    <link rel="stylesheet" href="portfolio.css?v=secret-theme">
   </head>
   <body>
     <a class="skip-link" href="#top">Перейти к содержанию</a>
@@ -151,16 +151,17 @@
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       function updateThemeToggle() {
-        const isDark = root.dataset.theme === "dark";
+        const isSecret = root.dataset.theme === "secret";
+        const isDark = root.dataset.theme === "dark" || isSecret;
         themeToggle.setAttribute("aria-pressed", String(isDark));
-        themeToggle.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
-        themeIcon.textContent = isDark ? "☼" : "☾";
-        themeLabel.textContent = isDark ? "Светлая" : "Тёмная";
+        themeToggle.setAttribute("aria-label", isSecret ? "Выключить тайную тему" : isDark ? "Включить светлую тему" : "Включить тёмную тему");
+        themeIcon.textContent = isSecret ? "✳" : isDark ? "☼" : "☾";
+        themeLabel.textContent = isSecret ? "Тайная" : isDark ? "Светлая" : "Тёмная";
       }
 
       function applyTheme(theme) {
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#070b10" : "#fbfcfe";
+        document.querySelector('meta[name="theme-color"]').content = theme === "secret" ? "#07120f" : theme === "dark" ? "#070b10" : "#fbfcfe";
         try {
           localStorage.setItem("web-portfolio-theme", theme);
         } catch {
@@ -178,7 +179,7 @@
           const rain = document.createElement("div");
           rain.className = "theme-rain";
           rain.setAttribute("aria-hidden", "true");
-          rain.style.setProperty("--rain-color", theme === "dark" ? "#8bbcff" : "#145ab6");
+          rain.style.setProperty("--rain-color", theme === "secret" ? "#89e0b5" : theme === "dark" ? "#8bbcff" : "#145ab6");
           document.body.append(rain);
           const timeline = window.gsap.timeline({
             onComplete: () => {
@@ -307,16 +308,15 @@
                   <div class="fastfetch-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 </div>
               </div>
-              <p class="hack-note">Никаких серверов не взломано. Просто пасхалка.</p>
+              <button class="fastfetch-theme" type="button" aria-pressed="false">включить тайную тему <span aria-hidden="true">↗</span></button>
             </div>
           </section>`;
 
         document.body.append(event);
         const closeButton = event.querySelector(".hack-close");
-        let closeTimer;
+        const secretThemeButton = event.querySelector(".fastfetch-theme");
 
         function closeEasterEgg() {
-          window.clearTimeout(closeTimer);
           window.removeEventListener("keydown", onEscape);
           event.classList.add("is-closing");
           window.setTimeout(() => {
@@ -329,17 +329,31 @@
           if (keyEvent.key === "Escape") closeEasterEgg();
           if (keyEvent.key === "Tab") {
             keyEvent.preventDefault();
-            closeButton.focus();
+            const focusable = [closeButton, secretThemeButton];
+            const currentIndex = focusable.indexOf(document.activeElement);
+            const nextIndex = keyEvent.shiftKey
+              ? (currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1)
+              : (currentIndex + 1) % focusable.length;
+            focusable[nextIndex].focus();
           }
         }
 
+        secretThemeButton.addEventListener("click", () => {
+          const isSecret = root.dataset.theme === "secret";
+          const nextTheme = isSecret ? "dark" : "secret";
+          secretThemeButton.disabled = true;
+          secretThemeButton.setAttribute("aria-pressed", String(!isSecret));
+          secretThemeButton.innerHTML = isSecret
+            ? 'включить тайную тему <span aria-hidden="true">↗</span>'
+            : 'тайная тема включена <span aria-hidden="true">✳</span>';
+          Promise.resolve(transitionTheme(nextTheme)).finally(() => { secretThemeButton.disabled = false; });
+        });
         closeButton.addEventListener("click", closeEasterEgg);
         event.addEventListener("click", clickEvent => {
           if (clickEvent.target === event) closeEasterEgg();
         });
         window.addEventListener("keydown", onEscape);
         closeButton.focus({ preventScroll: true });
-        closeTimer = window.setTimeout(closeEasterEgg, reducedMotion.matches ? 1800 : 5400);
       }
 
       brand.addEventListener("click", clickEvent => {
