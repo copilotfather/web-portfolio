@@ -40,9 +40,9 @@
       <text x="54" y="138" fill="#E7EDF5" font-size="13" font-weight="600">Sniproom</text>
       <text x="54" y="153" fill="#8492A4" font-size="10">Web · TypeScript</text>
       <path d="M18 174h439" stroke="#222C38"/>
-      <circle cx="37" cy="193" r="5" fill="#E88059"/>
-      <text x="54" y="197" fill="#E7EDF5" font-size="13" font-weight="600">FrontVPN</text>
-      <text x="407" y="197" fill="#8492A4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">HTML/CSS</text>
+      <circle cx="37" cy="193" r="5" fill="#98A4B3"/>
+      <text x="54" y="197" fill="#E7EDF5" font-size="13" font-weight="600">PR Proof</text>
+      <text x="339" y="197" fill="#8492A4" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">GitHub Action · TypeScript</text>
     </g>
   </g>
 </svg>
