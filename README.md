@@ -1,8 +1,17 @@
-# Web — портфолио
+<p align="center">
+  <img src="./assets/readme-banner.svg" alt="Web — разработка Android-приложений и веб-инструментов" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://copilotfather.github.io/web-portfolio/">Открыть сайт</a> ·
+  <a href="https://github.com/copilotfather">Профиль GitHub</a>
+</p>
+
+<p align="center">
+  <img src="./assets/readme-stack.svg" alt="HTML, CSS, JavaScript, GSAP 3.13" width="720">
+</p>
 
 Личный сайт Web с проектами для Android и веба.
-
-[Открыть сайт](https://copilotfather.github.io/web-portfolio/) · [Профиль GitHub](https://github.com/copilotfather)
 
 ## Проекты
 
