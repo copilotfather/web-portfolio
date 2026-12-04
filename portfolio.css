@@ -5,7 +5,7 @@
   --muted: #536173;
   --line: #d5dde7;
   --accent: #145ab6;
-  --accent-contrast: #ffffff;
+  --accent-soft: #edf4ff;
   --glass: rgb(246 248 252 / 90%);
   --rail: #eef3f9;
 }
@@ -16,7 +16,7 @@
   --muted: #aebbcf;
   --line: #354257;
   --accent: #8bbcff;
-  --accent-contrast: #111722;
+  --accent-soft: #142337;
   --glass: rgb(26 35 51 / 90%);
   --rail: #1a2333;
 }
@@ -49,7 +49,7 @@ h1, h2, h3, p { margin: 0; }
 .brand { font: 700 1.2rem Consolas, monospace; text-decoration: none; color: var(--ink); }
 .brand span, h1 span { color: var(--accent); }
 .nav a, .button, .project-link, .theme-toggle { display: inline-flex; align-items: center; min-height: 44px; }
-.nav a { padding-inline: 12px; border-radius: 999px; color: var(--ink); text-decoration: none; transition: color .18s ease, background-color .18s ease; }
+.nav a { padding-inline: 12px; border-radius: 8px; color: var(--ink); text-decoration: none; transition: color .18s ease, background-color .18s ease; }
 .nav a:hover { background: var(--rail); }
 .theme-toggle {
   gap: 6px;
@@ -73,10 +73,10 @@ main { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2.15fr
   border-radius: 18px;
   box-shadow: 0 14px 36px rgb(0 0 0 / 10%);
 }
-.button { justify-content: center; gap: 7px; padding-inline: 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--rail); font-size: .9rem; font-weight: 600; text-decoration: none; transition: border-color .18s ease, color .18s ease, background-color .18s ease, transform .18s ease; }
-.button:hover { border-color: var(--accent); transform: translateY(-1px); }
-.button.primary { border-color: transparent; color: var(--accent-contrast); background: var(--accent); }
-.button.primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); }
+.button { min-height: 40px; justify-content: center; gap: 7px; padding-inline: 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--rail); font-size: .88rem; font-weight: 550; text-decoration: none; transition: border-color .18s ease, color .18s ease, background-color .18s ease; }
+.button:hover { border-color: var(--accent); }
+.button.primary { border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); color: var(--accent); background: var(--accent-soft); }
+.button.primary:hover { background: color-mix(in srgb, var(--accent-soft) 75%, var(--accent) 25%); }
 .project-type, .tags { font-size: .82rem; color: var(--muted); }
 .hero h1 { font-size: clamp(36px, 5vw, 58px); letter-spacing: -.055em; margin-block: 0 12px; }
 .hero-copy { max-width: 35ch; font-size: 1.05rem; }
@@ -102,7 +102,7 @@ h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 15px; letter-spacing: -.0
 .tags { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: Consolas, monospace; }
 .tags span { display: inline-flex; align-items: center; gap: 6px; }
 .tags svg { width: 15px; height: 15px; flex: none; }
-.project-link { justify-self: start; gap: 6px; padding: 3px 10px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; transition: color .18s ease, border-color .18s ease, background-color .18s ease; }
+.project-link { min-height: 34px; justify-self: start; gap: 6px; padding: 3px 10px; border: 1px solid transparent; border-radius: 8px; text-decoration: none; transition: color .18s ease, border-color .18s ease, background-color .18s ease; }
 .project-link:hover { border-color: var(--line); background: var(--paper); text-decoration: none; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 .focus-list { list-style: none; padding: 0; margin: 0; }
@@ -163,7 +163,7 @@ main {
 .project:hover, .project:focus-within { background: color-mix(in srgb, var(--rail) 94%, var(--accent)); }
 .about-grid { gap: 22px; font-size: .93rem; }
 .focus-list li { padding-block: 3px; }
-.theme-toggle { background: var(--rail); border-radius: 999px; }
+.theme-toggle { background: var(--rail); border-radius: 8px; }
 @media (max-width: 850px) {
   main { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .hero { grid-row: auto; padding: 20px; border: 1px solid var(--line); border-radius: 18px; }
@@ -187,7 +187,7 @@ main {
   min-height: 38px;
   padding: 5px 11px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--ink);
   background: var(--rail);
   text-decoration: none;
