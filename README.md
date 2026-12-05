@@ -18,6 +18,7 @@
 - [PR Proof](https://github.com/copilotfather/pr-proof) — GitHub Action, которая собирает сводку для ревью pull request: изменения, проверки CI и файлы для внимания. **TypeScript, GitHub Actions, Node.js 24.**
 - [CMF Buds Pro 2 Manager](https://github.com/copilotfather/cmf-buds-pro-2-manager) — Android-приложение для настройки наушников CMF Buds Pro 2. **Kotlin, Jetpack Compose.** [Релизы](https://github.com/copilotfather/cmf-buds-pro-2-manager/releases/latest)
 - [Sniproom](https://github.com/copilotfather/sniproom) — обмен фрагментами кода в локальной сети. **React, TypeScript, Cloudflare D1.**
+- [RepoQuest](https://github.com/copilotfather/repoquest) — карта ключевых файлов публичного репозитория и три короткие миссии по его назначению, запуску и проверкам. **HTML, CSS, JavaScript, GitHub API.** [Демо](https://copilotfather.github.io/repoquest/)
 - [FrontVPN](https://github.com/copilotfather/FrontVPN) — веб-прототип интерфейса VPN-клиента. **HTML, CSS, JavaScript.**
 
 ## О сайте
