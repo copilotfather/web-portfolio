@@ -13,15 +13,15 @@
       (() => {
         try {
           const saved = localStorage.getItem("web-portfolio-theme");
-          document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
+          document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
           document.documentElement.lang = localStorage.getItem("web-portfolio-language") || "en";
         } catch {
-          document.documentElement.dataset.theme = "dark";
+          document.documentElement.dataset.theme = "light";
           document.documentElement.lang = "en";
         }
       })();
     </script>
-    <link rel="stylesheet" href="portfolio.css?v=portfolio-refresh">
+    <link rel="stylesheet" href="portfolio.css?v=editorial-refresh">
   </head>
   <body>
     <a class="skip-link" href="#top" data-en="Skip to content" data-ru="Перейти к содержанию">Skip to content</a>
@@ -49,6 +49,7 @@
       <main id="top">
         <section class="hero" aria-labelledby="hero-title">
           <div>
+            <p class="hero-kicker" data-en="Android apps · Browser tools" data-ru="Android-приложения · Веб-инструменты">Android apps · Browser tools</p>
             <h1 id="hero-title">Web<span>.</span></h1>
             <a class="handle" href="https://github.com/copilotfather">@copilotfather</a>
             <p class="hero-copy" data-en="I build Android apps and small browser tools. Here are a few projects I have made and maintain." data-ru="Создаю Android-приложения и небольшие инструменты для браузера. Здесь собраны мои проекты.">I build Android apps and small browser tools. Here are a few projects I have made and maintain.</p>
@@ -75,8 +76,10 @@
                 <summary data-en="How it works" data-ru="Как работает">How it works</summary>
                 <p data-en="Reads the README and file tree, then matches manifests, entry points, and tests. Mission generation stays local and deterministic." data-ru="Читает README и дерево файлов, затем находит манифесты, точки входа и тесты. Миссии формируются локально и по заданным правилам.">Reads the README and file tree, then matches manifests, entry points, and tests. Mission generation stays local and deterministic.</p>
               </details>
-              <a class="project-link" href="https://copilotfather.github.io/repoquest/" target="_blank" rel="noreferrer"><span data-en="Live demo" data-ru="Демо">Live demo</span> <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/copilotfather/repoquest" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
+              <div class="project-links">
+                <a class="project-link" href="https://copilotfather.github.io/repoquest/" target="_blank" rel="noreferrer"><span data-en="Live demo" data-ru="Демо">Live demo</span> <span aria-hidden="true">↗</span></a>
+                <a class="project-link" href="https://github.com/copilotfather/repoquest" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
+              </div>
             </article>
 
             <article class="project">
@@ -100,8 +103,10 @@
                 <summary data-en="Project notes" data-ru="О проекте">Project notes</summary>
                 <p data-en="Built as an independent Android companion for device controls that the official app does not provide. Profiles and widgets keep common adjustments close at hand." data-ru="Независимое Android-приложение с настройками, которых нет в официальном приложении. Профили и виджеты дают быстрый доступ к нужным параметрам.">Built as an independent Android companion for device controls that the official app does not provide. Profiles and widgets keep common adjustments close at hand.</p>
               </details>
-              <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager/releases/latest" target="_blank" rel="noreferrer"><span data-en="Release and APK" data-ru="Релиз и APK">Release and APK</span> <span aria-hidden="true">↗</span></a>
+              <div class="project-links">
+                <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
+                <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager/releases/latest" target="_blank" rel="noreferrer"><span data-en="Release and APK" data-ru="Релиз и APK">Release and APK</span> <span aria-hidden="true">↗</span></a>
+              </div>
             </article>
 
             <article class="project">
@@ -179,7 +184,7 @@
 
       function applyTheme(theme) {
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111417" : "#f0efea";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#171916" : "#eeece5";
         try {
           localStorage.setItem("web-portfolio-theme", theme);
         } catch {
@@ -214,7 +219,7 @@
       });
       languages.forEach(button => button.addEventListener("click", () => applyLanguage(button.dataset.language)));
       document.querySelector("#year").textContent = new Date().getFullYear();
-      document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#111417" : "#f0efea";
+      document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#171916" : "#eeece5";
       applyLanguage(root.lang === "ru" ? "ru" : "en");
     </script>
   </body>
