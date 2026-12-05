@@ -1,41 +1,48 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fbfcfe">
-    <meta name="description" content="Портфолио Web: Android-приложения и веб-инструменты, включая RepoQuest для изучения GitHub-репозиториев.">
-    <meta property="og:title" content="Web — разработчик">
-    <meta property="og:description" content="Проекты Web для Android и браузера.">
+    <meta name="theme-color" content="#f0efea">
+    <meta name="description" content="Web's portfolio: Android apps and browser tools, including RepoQuest for exploring GitHub repositories." data-en="Web's portfolio: Android apps and browser tools, including RepoQuest for exploring GitHub repositories." data-ru="Портфолио Web: Android-приложения и веб-инструменты, включая RepoQuest для изучения GitHub-репозиториев.">
+    <meta property="og:title" content="Web | Developer" data-en="Web | Developer" data-ru="Web | Разработчик">
+    <meta property="og:description" content="Android apps and browser tools by Web." data-en="Android apps and browser tools by Web." data-ru="Android-приложения и веб-инструменты от Web.">
     <meta property="og:type" content="website">
-    <title>Web — разработчик</title>
+    <title data-en="Web | Developer" data-ru="Web | Разработчик">Web | Developer</title>
     <script>
       (() => {
         try {
           const saved = localStorage.getItem("web-portfolio-theme");
-          
-          document.documentElement.dataset.theme = saved || "dark";
+          document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
+          document.documentElement.lang = localStorage.getItem("web-portfolio-language") || "en";
         } catch {
           document.documentElement.dataset.theme = "dark";
+          document.documentElement.lang = "en";
         }
       })();
     </script>
-    <link rel="stylesheet" href="portfolio.css?v=secret-theme">
+    <link rel="stylesheet" href="portfolio.css?v=portfolio-refresh">
   </head>
   <body>
-    <a class="skip-link" href="#top">Перейти к содержанию</a>
+    <a class="skip-link" href="#top" data-en="Skip to content" data-ru="Перейти к содержанию">Skip to content</a>
     <div class="wrap">
       <header class="topbar">
-        <a class="brand" href="#top" aria-label="Web, на главную">web<span>.</span></a>
+        <a class="brand" href="#top" aria-label="Web, home">web<span>.</span></a>
         <div class="header-actions">
-          <nav class="nav" aria-label="Основная навигация">
-            <a href="#projects">Проекты</a>
-            <a href="#about">Обо мне</a>
-            <a href="#contact">Контакты</a>
+          <nav class="nav" aria-label="Main navigation">
+            <a href="#projects" data-en="Projects" data-ru="Проекты">Projects</a>
+            <a href="#about" data-en="About" data-ru="Обо мне">About</a>
+            <a href="#contact" data-en="Contact" data-ru="Контакты">Contact</a>
           </nav>
-          <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">
-            <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Тёмная</span>
-          </button>
+          <div class="header-tools">
+            <div class="language-switch" role="group" aria-label="Language">
+              <button type="button" data-language="en" aria-pressed="true">EN</button>
+              <button type="button" data-language="ru" aria-pressed="false">RU</button>
+            </div>
+            <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+              <span class="theme-label">Light theme</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -44,9 +51,9 @@
           <div>
             <h1 id="hero-title">Web<span>.</span></h1>
             <a class="handle" href="https://github.com/copilotfather">@copilotfather</a>
-            <p class="hero-copy">Пишу приложения для Android и небольшие инструменты для браузера. Здесь собраны мои открытые проекты.</p>
+            <p class="hero-copy" data-en="I build Android apps and small browser tools. Here are a few projects I have made and maintain." data-ru="Создаю Android-приложения и небольшие инструменты для браузера. Здесь собраны мои проекты.">I build Android apps and small browser tools. Here are a few projects I have made and maintain.</p>
             <div class="hero-links">
-              <a class="button primary" href="#projects">Смотреть проекты</a>
+              <a class="button primary" href="#projects" data-en="View projects" data-ru="Смотреть проекты">View projects</a>
               <a class="button" href="https://github.com/copilotfather" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </div>
@@ -55,67 +62,62 @@
         <section class="section" id="projects" aria-labelledby="projects-title">
           <div class="section-head">
             <div>
-              <h2 id="projects-title">Избранные проекты</h2>
+              <h2 id="projects-title" data-en="Selected projects" data-ru="Избранные проекты">Selected projects</h2>
             </div>
           </div>
           <div class="projects">
             <article class="project">
-              <span class="project-type">GitHub Action</span>
-              <h3><a href="https://github.com/copilotfather/pr-proof">PR Proof</a></h3>
-              <p>Собирает краткую сводку для ревью pull request: изменения, проверки CI и файлы, требующие внимания. Детерминированные правила, без вызовов моделей и внешнего сервиса.</p>
-              <div class="tags">
-                <span><svg class="logo-typescript" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3178c6" d="M2 2h20v20H2z"/><path fill="#fff" d="M11.2 10h7v1.8h-2.5V18h-2v-6.2h-2.5zm-6.3 3.1c0-1.5 1.2-2.5 3-2.5 1 0 1.9.3 2.5.8l-1 1.4c-.4-.3-.8-.5-1.4-.5s-1 .3-1 .7c0 1.2 3.8.6 3.8 3.2 0 1.4-1.2 2.5-3.2 2.5-1.3 0-2.4-.4-3.2-1.1l1-1.4c.6.5 1.3.8 2.1.8.7 0 1.1-.3 1.1-.7 0-1.1-3.7-.6-3.7-3.2z"/></svg>TypeScript</span>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#8b949e" stroke-width="2"><path d="M12 8v4M8 15l3-3m5 3-3-3"/><circle cx="12" cy="5" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></g></svg>GitHub Actions</span>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#8b949e" stroke-width="1.8" d="m12 2 9 5v10l-9 5-9-5V7z"/><text x="12" y="15" fill="#8b949e" font-family="Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle">N</text></svg>Node.js 24</span>
-              </div>
-              <a class="project-link" href="https://github.com/copilotfather/pr-proof">Репозиторий <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="project">
-              <span class="project-type">Android</span>
-              <h3><a href="https://github.com/copilotfather/cmf-buds-pro-2-manager">CMF Buds Pro 2 Manager</a></h3>
-              <p>Приложение для настройки наушников CMF Buds Pro 2. Есть эквалайзер, профили прослушивания и виджеты. Поддержка часов CMF Watch Pro 2 пока в бете.</p>
-              <div class="tags">
-                <span><svg class="logo-kotlin" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="kotlin-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7f52ff"/><stop offset=".52" stop-color="#c711e1"/><stop offset="1" stop-color="#e44857"/></linearGradient></defs><path fill="url(#kotlin-gradient)" d="M3 3h18L3 21V3zm0 18L12 12l9 9H3z"/></svg>Kotlin</span>
-                <span><svg class="logo-compose" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M4 3h7v7H4z"/><path fill="#34a853" d="M13 3h7v7h-7z"/><path fill="#fbbc04" d="M4 12h7v9H4z"/><path fill="#ea4335" d="M13 12h7v9h-7z"/></svg>Jetpack Compose</span>
-              </div>
-              <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager/releases/latest">Релиз и APK <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="project">
-              <span class="project-type">Сервис обмена кодом</span>
-              <h3><a href="https://github.com/copilotfather/sniproom">Sniproom</a></h3>
-              <p>Обмен фрагментами кода в локальной сети. Можно отправить сниппет ссылкой, отформатировать код и задать срок хранения.</p>
-              <div class="tags">
-                <span><svg class="logo-react" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="#61dafb"/><g fill="none" stroke="#61dafb" stroke-width="1.2"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></g></svg>React</span>
-                <span><svg class="logo-typescript" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3178c6" d="M2 2h20v20H2z"/><path fill="#fff" d="M11.2 10h7v1.8h-2.5V18h-2v-6.2h-2.5zm-6.3 3.1c0-1.5 1.2-2.5 3-2.5 1 0 1.9.3 2.5.8l-1 1.4c-.4-.3-.8-.5-1.4-.5s-1 .3-1 .7c0 1.2 3.8.6 3.8 3.2 0 1.4-1.2 2.5-3.2 2.5-1.3 0-2.4-.4-3.2-1.1l1-1.4c.6.5 1.3.8 2.1.8.7 0 1.1-.3 1.1-.7 0-1.1-3.7-.6-3.7-3.2z"/></svg>TypeScript</span>
-                <span><svg class="logo-cloudflare" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f38020" d="M14.7 17.6h5.1c1.2 0 1.8-.8 1.8-1.7 0-1-.8-1.7-1.8-1.7h-.4a5.5 5.5 0 0 0-10.7-1.1 3.4 3.4 0 0 0-2.5 4.5h6.1l.8-1.8c.1-.3.4-.5.7-.5h3.6c.4 0 .7.3.7.7s-.3.7-.7.7h-2.4l-.3.9z"/><path fill="#faad3f" d="M3.4 18.2h9.8l.9-2.1c.1-.2.3-.3.5-.3h2.6c.2 0 .3-.1.3-.3s-.1-.3-.3-.3h-4.1c-.2 0-.4.1-.5.3l-1 2H3.4c-.5 0-.8.2-.8.4s.3.3.8.3z"/></svg>Cloudflare D1</span>
-              </div>
-            </article>
-
-            <article class="project">
-              <span class="project-type">Инструмент для разработчиков</span>
+              <span class="project-type" data-en="Browser tool" data-ru="Инструмент для браузера">Browser tool</span>
               <h3><a href="https://github.com/copilotfather/repoquest">RepoQuest</a></h3>
-              <p>Показывает карту публичного GitHub-репозитория и создаёт три короткие миссии: понять назначение, проследить запуск и найти проверки. Без входа и API-ключа.</p>
-              <div class="tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-                <span>GitHub API</span>
-              </div>
-              <a class="project-link" href="https://copilotfather.github.io/repoquest/">Демо <span aria-hidden="true">↗</span></a>
-              <a class="project-link" href="https://github.com/copilotfather/repoquest">Репозиторий <span aria-hidden="true">↗</span></a>
+              <p data-en="Explore a public GitHub repository through a map of key files and three short missions: purpose, startup path, and checks." data-ru="Изучайте публичный GitHub-репозиторий по карте ключевых файлов и трём коротким миссиям: назначение, запуск и проверки.">Explore a public GitHub repository through a map of key files and three short missions: purpose, startup path, and checks.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub API</span></div>
+              <details class="project-details">
+                <summary data-en="How it works" data-ru="Как работает">How it works</summary>
+                <p data-en="Reads the README and file tree, then matches manifests, entry points, and tests. Mission generation stays local and deterministic." data-ru="Читает README и дерево файлов, затем находит манифесты, точки входа и тесты. Миссии формируются локально и по заданным правилам.">Reads the README and file tree, then matches manifests, entry points, and tests. Mission generation stays local and deterministic.</p>
+              </details>
+              <a class="project-link" href="https://copilotfather.github.io/repoquest/" target="_blank" rel="noreferrer"><span data-en="Live demo" data-ru="Демо">Live demo</span> <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://github.com/copilotfather/repoquest" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
             </article>
 
             <article class="project">
-              <span class="project-type">Прототип интерфейса</span>
+              <span class="project-type" data-en="GitHub Action" data-ru="GitHub Action">GitHub Action</span>
+              <h3><a href="https://github.com/copilotfather/pr-proof">PR Proof</a></h3>
+              <p data-en="Turns pull request metadata, CI checks, and changed paths into a compact review brief. It does not inspect source contents or block merges." data-ru="Собирает краткую сводку для ревью pull request: изменения, проверки CI и файлы, требующие внимания. Не анализирует содержимое кода и не блокирует слияние.">Turns pull request metadata, CI checks, and changed paths into a compact review brief. It does not inspect source contents or block merges.</p>
+              <div class="tags"><span>TypeScript</span><span>GitHub Actions</span><span>Node.js 24</span></div>
+              <details class="project-details">
+                <summary data-en="Design notes" data-ru="Решения">Design notes</summary>
+                <p data-en="Uses read-only GitHub permissions and deterministic path rules to highlight CI, dependency, security, and migration changes. No model calls or extra service." data-ru="Использует права GitHub только на чтение и правила по путям файлов, чтобы отметить изменения CI, зависимостей, безопасности и миграций. Без моделей и внешних сервисов.">Uses read-only GitHub permissions and deterministic path rules to highlight CI, dependency, security, and migration changes. No model calls or extra service.</p>
+              </details>
+              <a class="project-link" href="https://github.com/copilotfather/pr-proof" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="project">
+              <span class="project-type" data-en="Android app" data-ru="Android-приложение">Android app</span>
+              <h3><a href="https://github.com/copilotfather/cmf-buds-pro-2-manager">CMF Buds Pro 2 Manager</a></h3>
+              <p data-en="An independent companion app for CMF Buds Pro 2 with EQ, listening profiles, and widgets. CMF Watch Pro 2 support is in beta." data-ru="Независимое приложение для CMF Buds Pro 2: эквалайзер, профили звучания и виджеты. Поддержка CMF Watch Pro 2 пока в бете.">An independent companion app for CMF Buds Pro 2 with EQ, listening profiles, and widgets. CMF Watch Pro 2 support is in beta.</p>
+              <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span></div>
+              <details class="project-details">
+                <summary data-en="Project notes" data-ru="О проекте">Project notes</summary>
+                <p data-en="Built as an independent Android companion for device controls that the official app does not provide. Profiles and widgets keep common adjustments close at hand." data-ru="Независимое Android-приложение с настройками, которых нет в официальном приложении. Профили и виджеты дают быстрый доступ к нужным параметрам.">Built as an independent Android companion for device controls that the official app does not provide. Profiles and widgets keep common adjustments close at hand.</p>
+              </details>
+              <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="https://github.com/copilotfather/cmf-buds-pro-2-manager/releases/latest" target="_blank" rel="noreferrer"><span data-en="Release and APK" data-ru="Релиз и APK">Release and APK</span> <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="project">
+              <span class="project-type" data-en="Code sharing tool" data-ru="Сервис обмена кодом">Code sharing tool</span>
+              <h3><a href="https://github.com/copilotfather/sniproom">Sniproom</a></h3>
+              <p data-en="Share code snippets on a local network. Links, syntax highlighting, and expiration controls make quick exchanges easier." data-ru="Обмен фрагментами кода в локальной сети. Ссылки, подсветка синтаксиса и срок хранения упрощают быстрый обмен.">Share code snippets on a local network. Links, syntax highlighting, and expiration controls make quick exchanges easier.</p>
+              <div class="tags"><span>React</span><span>TypeScript</span><span>Cloudflare D1</span></div>
+              <a class="project-link" href="https://github.com/copilotfather/sniproom" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="project">
+              <span class="project-type" data-en="Interface prototype" data-ru="Прототип интерфейса">Interface prototype</span>
               <h3><a href="https://github.com/copilotfather/FrontVPN">FrontVPN</a></h3>
-              <p>Прототип интерфейса VPN с выбором сервера, графиком трафика и настройками. Запускается из <code>index.html</code> без сборки.</p>
-              <div class="tags">
-                <span><svg class="logo-html" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e34f26" d="M3 2h18l-1.6 18L12 22l-7.4-2z"/><path fill="#fff" d="M7 6h10l-.2 2H9.2l.2 2h7.2l-.8 7-3.8 1-3.8-1-.3-3h2l.2 1.4 1.9.5 1.9-.5.3-2.5H7.9L7 6z"/></svg>HTML</span>
-                <span><svg class="logo-css" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1572b6" d="M3 2h18l-1.6 18L12 22l-7.4-2z"/><path fill="#fff" d="M7 6h10l-.2 2H9.2l.2 2h7.2l-.8 7-3.8 1-3.8-1-.3-3h2l.2 1.4 1.9.5 1.9-.5.3-2.5H7.9L7 6z"/></svg>CSS</span>
-                <span><svg class="logo-javascript" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f7df1e" d="M2 2h20v20H2z"/><path fill="#111" d="M12.2 17.4c.4.7.9 1.1 1.8 1.1.7 0 1.1-.3 1.1-.8 0-.6-.5-.8-1.3-1.2l-.4-.2c-1.2-.5-2-1.2-2-2.6 0-1.3 1-2.4 2.7-2.4 1.2 0 2.1.4 2.7 1.5l-1.5 1c-.3-.6-.6-.8-1.1-.8s-.8.3-.8.7c0 .5.3.7 1.1 1.1l.4.2c1.4.6 2.2 1.3 2.2 2.7 0 1.5-1.2 2.5-3 2.5-1.7 0-2.8-.8-3.4-1.9zm-6.2.2c.3.5.6.9 1.2.9.5 0 .8-.2.8-1v-5.1h1.9v5.1c0 1.9-1.1 2.7-2.7 2.7-1.5 0-2.3-.8-2.8-1.8z"/></svg>JavaScript</span>
-              </div>
+              <p data-en="A VPN client interface prototype with server selection, traffic stats, and settings. Runs directly from index.html without a build step." data-ru="Прототип интерфейса VPN с выбором сервера, графиком трафика и настройками. Запускается из index.html без сборки.">A VPN client interface prototype with server selection, traffic stats, and settings. Runs directly from index.html without a build step.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <a class="project-link" href="https://github.com/copilotfather/FrontVPN" target="_blank" rel="noreferrer"><span data-en="Source code" data-ru="Исходный код">Source code</span> <span aria-hidden="true">↗</span></a>
             </article>
           </div>
         </section>
@@ -123,17 +125,17 @@
         <section class="section" id="about" aria-labelledby="about-title">
           <div class="section-head">
             <div>
-              <h2 id="about-title">Обо мне</h2>
+              <h2 id="about-title" data-en="About" data-ru="Обо мне">About</h2>
             </div>
           </div>
           <div class="about-grid">
             <div class="about-copy">
-              <p>В Android-проектах пишу на Kotlin и Jetpack Compose. Для веба использую TypeScript или обычные HTML, CSS и JavaScript.</p>
+              <p data-en="I build Android apps with Kotlin and Jetpack Compose, plus browser tools with TypeScript or plain HTML, CSS, and JavaScript." data-ru="Для Android использую Kotlin и Jetpack Compose. Для браузерных инструментов пишу на TypeScript или обычных HTML, CSS и JavaScript.">I build Android apps with Kotlin and Jetpack Compose, plus browser tools with TypeScript or plain HTML, CSS, and JavaScript.</p>
             </div>
-            <ul class="focus-list" aria-label="Основные направления">
-              <li><span>Мобильные приложения</span><span>Android</span></li>
-              <li><span>Веб-разработка</span><span>Frontend · API</span></li>
-              <li><span>Интерфейсы</span><span>UI · UX</span></li>
+            <ul class="focus-list" aria-label="Focus areas">
+              <li><span data-en="Mobile apps" data-ru="Мобильные приложения">Mobile apps</span><span>Android</span></li>
+              <li><span data-en="Web development" data-ru="Веб-разработка">Web development</span><span>Frontend · API</span></li>
+              <li><span data-en="Interfaces" data-ru="Интерфейсы">Interfaces</span><span>UI · UX</span></li>
             </ul>
           </div>
         </section>
@@ -141,7 +143,7 @@
         <section class="section" id="contact" aria-labelledby="contact-title">
           <div class="contact">
             <div>
-              <h2 id="contact-title">Контакты</h2>
+              <h2 id="contact-title" data-en="Get in touch" data-ru="Контакты">Get in touch</h2>
             </div>
             <div class="contact-links">
               <a class="button primary" href="https://t.me/weballum" target="_blank" rel="noreferrer">Telegram ↗</a>
@@ -153,29 +155,31 @@
 
       <footer>
         <span>© <span id="year">2026</span> Web</span>
-        <a href="https://github.com/copilotfather" target="_blank" rel="noreferrer">Открытый код на GitHub ↗</a>
+        <a href="https://github.com/copilotfather" target="_blank" rel="noreferrer" data-en="Open source on GitHub ↗" data-ru="Открытый код на GitHub ↗">Open source on GitHub ↗</a>
       </footer>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script>
       const root = document.documentElement;
       const themeToggle = document.querySelector(".theme-toggle");
-      const themeIcon = document.querySelector(".theme-icon");
       const themeLabel = document.querySelector(".theme-label");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const languages = document.querySelectorAll("[data-language]");
 
       function updateThemeToggle() {
-        const isSecret = root.dataset.theme === "secret";
-        const isDark = root.dataset.theme === "dark" || isSecret;
+        const isDark = root.dataset.theme === "dark";
+        const nextTheme = isDark
+          ? { en: "Light theme", ru: "Светлая тема" }[root.lang]
+          : { en: "Dark theme", ru: "Тёмная тема" }[root.lang];
+        const label = isDark
+          ? { en: "Switch to light theme", ru: "Включить светлую тему" }[root.lang]
+          : { en: "Switch to dark theme", ru: "Включить тёмную тему" }[root.lang];
+        themeLabel.textContent = nextTheme;
+        themeToggle.setAttribute("aria-label", label);
         themeToggle.setAttribute("aria-pressed", String(isDark));
-        themeToggle.setAttribute("aria-label", isSecret ? "Выключить тайную тему" : isDark ? "Включить светлую тему" : "Включить тёмную тему");
-        themeIcon.textContent = isSecret ? "✳" : isDark ? "☼" : "☾";
-        themeLabel.textContent = isSecret ? "Тайная" : isDark ? "Светлая" : "Тёмная";
       }
 
       function applyTheme(theme) {
         root.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "secret" ? "#07120f" : theme === "dark" ? "#070b10" : "#fbfcfe";
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111417" : "#f0efea";
         try {
           localStorage.setItem("web-portfolio-theme", theme);
         } catch {
@@ -184,205 +188,34 @@
         updateThemeToggle();
       }
 
-      let changingTheme = false;
-
-      async function transitionTheme(theme) {
-        if (changingTheme) return;
-        if (!reducedMotion.matches && window.gsap) {
-          changingTheme = true;
-          const rain = document.createElement("div");
-          rain.className = "theme-rain";
-          rain.setAttribute("aria-hidden", "true");
-          rain.style.setProperty("--rain-color", theme === "secret" ? "#89e0b5" : theme === "dark" ? "#8bbcff" : "#145ab6");
-          document.body.append(rain);
-          const timeline = window.gsap.timeline({
-            onComplete: () => {
-              rain.remove();
-              changingTheme = false;
-            }
-          });
-          for (let index = 0; index < 24; index += 1) {
-            const drop = document.createElement("i");
-            drop.style.left = ((index * 43 % 97) + 1) + "%";
-            drop.style.width = (3 + index % 5) + "px";
-            drop.style.height = (16 + index % 7 * 3) + "px";
-            rain.append(drop);
-            timeline.to(drop, {
-              y: window.innerHeight + 80,
-              scaleY: 1.55,
-              duration: .48 + index % 7 * .04,
-              ease: "power1.in"
-            }, index * 17 % 19 / 100);
-          }
-          timeline.call(() => applyTheme(theme), [], .38);
-          timeline.to(rain, { opacity: 0, duration: .22, ease: "sine.out" }, .68);
-          return;
-        }
-        if (reducedMotion.matches || !document.startViewTransition) {
-          applyTheme(theme);
-          return;
-        }
-
-        changingTheme = true;
-        const transition = document.startViewTransition(() => applyTheme(theme));
+      function applyLanguage(language) {
+        root.lang = language;
+        document.querySelectorAll("[data-en][data-ru]").forEach(element => {
+          const text = element.dataset[language];
+          if (element instanceof HTMLMetaElement) element.content = text;
+          else element.textContent = text;
+        });
+        document.querySelector(".brand").setAttribute("aria-label", language === "en" ? "Web, home" : "Web, на главную");
+        document.querySelector(".nav").setAttribute("aria-label", language === "en" ? "Main navigation" : "Основная навигация");
+        document.querySelector(".focus-list").setAttribute("aria-label", language === "en" ? "Focus areas" : "Основные направления");
+        document.querySelector(".language-switch").setAttribute("aria-label", language === "en" ? "Language" : "Язык");
+        languages.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
+        document.title = language === "en" ? "Web | Developer" : "Web | Разработчик";
         try {
-          await transition.ready;
-          const streams = [0.09, 0.24, 0.43, 0.61, 0.78, 0.93].map((x, index) => ({
-            x,
-            delay: [0.06, 0.01, 0.13, 0, 0.09, 0.04][index],
-            width: [4, 6, 5, 7, 5, 4][index],
-            speed: [0.87, 1.03, 0.93, 1.1, 0.97, 0.91][index]
-          }));
-          const drops = Array.from({ length: 18 }, (_, index) => ({
-            x: (index * 43 % 97 + 1) / 100,
-            delay: (index * 17 % 31) / 100,
-            speed: 0.85 + (index % 5) * 0.13,
-            size: 2.5 + (index % 4) * 0.9
-          }));
-          const width = root.clientWidth;
-          const height = root.clientHeight;
-          const frames = Array.from({ length: 49 }, (_, frame) => {
-            const t = frame / 48;
-            const merge = Math.max(0, (t - 0.42) / 0.58) ** 1.7;
-            const edge = Array.from({ length: 81 }, (_, point) => {
-              const x = 100 - point * 100 / 80;
-              let depth = -2 + 108 * merge;
-              for (const stream of streams) {
-                const age = Math.max(0, t - stream.delay);
-                const fall = 155 * stream.speed * age ** 1.65;
-                const drift = 1.1 * Math.sin(age * 5 + stream.x * 9) * age;
-                const distance = Math.abs(x - stream.x * 100 - drift);
-                const radius = stream.width * (0.55 + age * 0.45) + 26 * merge;
-                depth = Math.max(depth, -2 + fall * Math.exp(-((distance / radius) ** 2) * 2.6));
-              }
-              return `L ${width * x / 100} ${height * depth / 100}`;
-            });
-            const rain = drops.map(({ x, delay, speed, size }) => {
-              const age = Math.max(0, t - delay);
-              const cx = x * width;
-              const cy = -24 + height * speed * age ** 1.5 * 2;
-              const stretch = size * (1.6 + age * 3);
-              return `M ${cx} ${cy - stretch}
-                C ${cx + size * .5} ${cy - stretch} ${cx + size} ${cy} ${cx + size} ${cy + stretch * .4}
-                C ${cx + size} ${cy + stretch * 1.35} ${cx - size} ${cy + stretch * 1.35} ${cx - size} ${cy + stretch * .4}
-                C ${cx - size} ${cy} ${cx - size * .5} ${cy - stretch} ${cx} ${cy - stretch} Z`;
-            });
-            return { clipPath: `path("M 0 -24 H ${width} ${edge.join(" ")} Z ${rain.join(" ").replace(/\s+/g, " ")}")` };
-          });
-          root.animate(frames, {
-            duration: 820,
-            fill: "both",
-            pseudoElement: "::view-transition-new(root)"
-          });
-          await transition.finished;
+          localStorage.setItem("web-portfolio-language", language);
         } catch {
-          transition.skipTransition();
-          applyTheme(theme);
-        } finally {
-          changingTheme = false;
+          // Language still works for this visit when storage is unavailable.
         }
+        updateThemeToggle();
       }
 
       themeToggle.addEventListener("click", () => {
-        transitionTheme(root.dataset.theme === "dark" ? "light" : "dark");
+        applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
       });
-
-      const brand = document.querySelector(".brand");
-      let brandClickCount = 0;
-      let brandClickTimer;
-
-      function showEasterEgg() {
-        if (document.querySelector(".hack-event")) return;
-
-        const previousFocus = document.activeElement;
-        const event = document.createElement("div");
-        event.className = "hack-event";
-        event.setAttribute("role", "dialog");
-        event.setAttribute("aria-modal", "true");
-        event.setAttribute("aria-labelledby", "hack-title");
-        event.innerHTML = `
-          <section class="hack-panel">
-            <header class="hack-header">
-              <span class="hack-indicator" aria-hidden="true"></span>
-              <span>web@portfolio</span>
-              <button class="hack-close" type="button" aria-label="Закрыть пасхалку">ESC</button>
-            </header>
-            <div class="hack-console">
-              <p class="hack-command">$ fastfetch</p>
-              <div class="fastfetch">
-                <pre class="fastfetch-logo" aria-hidden="true">┌──────┐
-│ <b>web.</b> │
-└──────┘</pre>
-                <div class="fastfetch-info" id="hack-title">
-                  <p><span>user</span><b>Web</b></p>
-                  <p><span>host</span><b>GitHub Pages</b></p>
-                  <p><span>stack</span><b>HTML · CSS · JavaScript</b></p>
-                  <p><span>projects</span><b>5 public repos</b></p>
-                  <p><span>status</span><b class="fastfetch-status">building things ✳</b></p>
-                  <div class="fastfetch-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                </div>
-              </div>
-              <button class="fastfetch-theme" type="button" aria-pressed="false">включить тайную тему <span aria-hidden="true">↗</span></button>
-            </div>
-          </section>`;
-
-        document.body.append(event);
-        const closeButton = event.querySelector(".hack-close");
-        const secretThemeButton = event.querySelector(".fastfetch-theme");
-
-        function closeEasterEgg() {
-          window.removeEventListener("keydown", onEscape);
-          event.classList.add("is-closing");
-          window.setTimeout(() => {
-            event.remove();
-            if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
-          }, reducedMotion.matches ? 0 : 220);
-        }
-
-        function onEscape(keyEvent) {
-          if (keyEvent.key === "Escape") closeEasterEgg();
-          if (keyEvent.key === "Tab") {
-            keyEvent.preventDefault();
-            const focusable = [closeButton, secretThemeButton];
-            const currentIndex = focusable.indexOf(document.activeElement);
-            const nextIndex = keyEvent.shiftKey
-              ? (currentIndex <= 0 ? focusable.length - 1 : currentIndex - 1)
-              : (currentIndex + 1) % focusable.length;
-            focusable[nextIndex].focus();
-          }
-        }
-
-        secretThemeButton.addEventListener("click", () => {
-          const isSecret = root.dataset.theme === "secret";
-          const nextTheme = isSecret ? "dark" : "secret";
-          secretThemeButton.disabled = true;
-          secretThemeButton.setAttribute("aria-pressed", String(!isSecret));
-          secretThemeButton.innerHTML = isSecret
-            ? 'включить тайную тему <span aria-hidden="true">↗</span>'
-            : 'тайная тема включена <span aria-hidden="true">✳</span>';
-          Promise.resolve(transitionTheme(nextTheme)).finally(() => { secretThemeButton.disabled = false; });
-        });
-        closeButton.addEventListener("click", closeEasterEgg);
-        event.addEventListener("click", clickEvent => {
-          if (clickEvent.target === event) closeEasterEgg();
-        });
-        window.addEventListener("keydown", onEscape);
-        closeButton.focus({ preventScroll: true });
-      }
-
-      brand.addEventListener("click", clickEvent => {
-        brandClickCount += 1;
-        window.clearTimeout(brandClickTimer);
-        if (brandClickCount === 3) {
-          clickEvent.preventDefault();
-          brandClickCount = 0;
-          showEasterEgg();
-          return;
-        }
-        brandClickTimer = window.setTimeout(() => { brandClickCount = 0; }, 1800);
-      });
-
-      updateThemeToggle();
+      languages.forEach(button => button.addEventListener("click", () => applyLanguage(button.dataset.language)));
+      document.querySelector("#year").textContent = new Date().getFullYear();
+      document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#111417" : "#f0efea";
+      applyLanguage(root.lang === "ru" ? "ru" : "en");
     </script>
   </body>
 </html>

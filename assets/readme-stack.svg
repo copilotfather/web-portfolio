@@ -3,6 +3,6 @@
     <g transform="translate(0 4)"><rect width="154" height="44" rx="8" fill="#0C121A" stroke="#303B49"/><circle cx="22" cy="22" r="5" fill="#E34F26"/><text x="38" y="26" fill="#DCE5EF">HTML</text></g>
     <g transform="translate(166 4)"><rect width="154" height="44" rx="8" fill="#0C121A" stroke="#303B49"/><circle cx="22" cy="22" r="5" fill="#1572B6"/><text x="38" y="26" fill="#DCE5EF">CSS</text></g>
     <g transform="translate(332 4)"><rect width="184" height="44" rx="8" fill="#0C121A" stroke="#303B49"/><circle cx="22" cy="22" r="5" fill="#F7DF1E"/><text x="38" y="26" fill="#DCE5EF">JavaScript</text></g>
-    <g transform="translate(528 4)"><rect width="184" height="44" rx="8" fill="#0C121A" stroke="#303B49"/><circle cx="22" cy="22" r="5" fill="#88B8FF"/><text x="38" y="26" fill="#DCE5EF">GSAP 3.13</text></g>
+    <g transform="translate(528 4)"><rect width="184" height="44" rx="8" fill="#0C121A" stroke="#303B49"/><circle cx="22" cy="22" r="5" fill="#88B8FF"/><text x="38" y="26" fill="#DCE5EF">GitHub Pages</text></g>
   </g>
 </svg>
